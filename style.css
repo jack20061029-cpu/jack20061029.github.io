@@ -1,0 +1,199 @@
+:root {
+    --bg-color: #1a0b2e;
+    --text-color: #e0d8f0;
+    --card-bg: rgba(45, 27, 78, 0.7);
+    --border-color: #6b4c9a;
+    --highlight: #bfa2db;
+    --btn-hover: #835bc4;
+    --gold: #ffd700;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: radial-gradient(circle at 50% 50%, #2a1b4e 0%, #0d0518 100%);
+}
+
+.container {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+h1 {
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+header p {
+    color: var(--highlight);
+    font-size: 1rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* 水晶球按鈕 */
+.crystal-ball {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle at 30% 30%, #a275e3, #432371);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(162, 117, 227, 0.4), inset 10px 10px 20px rgba(255,255,255,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin: 2rem auto;
+}
+
+.crystal-ball:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(162, 117, 227, 0.6), inset 10px 10px 20px rgba(255,255,255,0.3);
+}
+
+.crystal-ball:active {
+    transform: scale(0.95);
+}
+
+.crystal-ball .emoji {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.crystal-ball .text {
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* 結果區塊 */
+#result-title {
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.result-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: left;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--highlight);
+}
+
+.card h3 {
+    color: var(--highlight);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card p {
+    font-size: 0.95rem;
+}
+
+.conclusion {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--gold);
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 8px;
+}
+
+.btn {
+    background: var(--border-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* 動畫 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 手機版調整 */
+@media (max-width: 480px) {
+    .crystal-ball {
+        width: 150px;
+        height: 150px;
+    }
+    .crystal-ball .emoji { font-size: 3rem; }
+    h1 { font-size: 1.6rem; }
+    .result-cards { grid-template-columns: 1fr; }
+}
